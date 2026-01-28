@@ -1,0 +1,12 @@
+const userSchema = require('./schema/user.schema')
+
+const validateUser = (req, res, next) => {
+    const { error } = userSchema.validate(req.body)
+    if (error) {
+        return res.status(400).json({ message: 'Invalid Data' })
+    }
+    next()
+}
+module.exports = {
+    validateUser
+};
